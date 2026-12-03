@@ -11,7 +11,7 @@ import "./styles.css";
 const widgets = [
   {
     id: "SeoStoreRedirectRules",
-    title: "Redirect rules",
+    title: "SEO.WIDGETS.REDIRECT_RULES",
     props: {
       icon: "lucide-milestone",
       title: "SEO.WIDGETS.REDIRECT_RULES",
@@ -22,7 +22,7 @@ const widgets = [
   },
   {
     id: "SeoStoreBrokenLinks",
-    title: "Broken links",
+    title: "SEO.WIDGETS.BROKEN_LINKS",
     props: {
       icon: "lucide-unlink",
       title: "SEO.WIDGETS.BROKEN_LINKS",
@@ -31,7 +31,7 @@ const widgets = [
         (await (await useApiClient(BrokenLinksClient).getApiClient()).search({ storeId, status: "Active", take: 0 })).totalCount,
     },
   },
-  { id: "SeoStoreExplain", title: "SEO explain", props: { icon: "lucide-search-check", title: "SEO.WIDGETS.SEO_EXPLAIN", blade: "SeoExplain" } },
+  { id: "SeoStoreExplain", title: "SEO.WIDGETS.SEO_EXPLAIN", props: { icon: "lucide-search-check", title: "SEO.WIDGETS.SEO_EXPLAIN", blade: "SeoExplain" } },
 ];
 for (const widget of widgets) {
   registerExternalWidget({
