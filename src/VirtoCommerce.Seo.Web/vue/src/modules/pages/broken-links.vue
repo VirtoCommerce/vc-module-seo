@@ -50,9 +50,7 @@
         always-visible
       >
         <template #body="{ data: link }">
-          <div class="tw-inline-flex">
-            <VcStatus :variant="link.status === 'Active' ? 'warning' : 'success'">{{ link.status }}</VcStatus>
-          </div>
+          <VcStatus :variant="link.status === 'Active' ? 'warning' : 'success'">{{ link.status }}</VcStatus>
         </template>
       </VcColumn>
     </VcDataTable>

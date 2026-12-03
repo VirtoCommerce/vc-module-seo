@@ -41,11 +41,9 @@
         :title="$t('SEO.FIELDS.STATUS')"
       >
         <template #body="{ data: rule }">
-          <div class="tw-inline-flex">
-            <VcStatus :variant="rule.isActive ? 'success' : 'info'">
-              {{ $t(rule.isActive ? "SEO.ACTIVE" : "SEO.INACTIVE") }}
-            </VcStatus>
-          </div>
+          <VcStatus :variant="rule.isActive ? 'success' : 'info'">
+            {{ $t(rule.isActive ? "SEO.ACTIVE" : "SEO.INACTIVE") }}
+          </VcStatus>
         </template>
       </VcColumn>
     </VcDataTable>
@@ -53,7 +51,7 @@
 </template>
 
 <script setup lang="ts">
-import { useApiClient, useAsync, useBlade, useDataTablePagination, useFunctions, type GlobalFilterConfig, type IBladeToolbar } from "@vc-shell/framework";
+import { useApiClient, useAsync, useBlade, useDataTablePagination, useFunctions, type IBladeToolbar, type SearchBarField } from "@vc-shell/framework";
 import { VcBlade, VcColumn, VcDataTable, VcStatus } from "@vc-shell/framework/ui";
 import { computed, onMounted, ref, watch } from "vue";
 import { useI18n } from "vue-i18n";
@@ -91,10 +89,7 @@ const bladeToolbar = ref<IBladeToolbar[]>([
 ]);
 
 // the API can only narrow to active rules (isActive: true), so the filter is an "Active only" toggle
-// VcDataTable types global-filters as GlobalFilterConfig[], which lacks the search bar's toggle field
-const globalFilters = computed(
-  () => [{ id: "activeOnly", label: t("SEO.ACTIVE_ONLY"), filter: { toggle: true } }] as unknown as GlobalFilterConfig[],
-);
+const globalFilters = computed<SearchBarField[]>(() => [{ id: "activeOnly", label: t("SEO.ACTIVE_ONLY"), filter: { toggle: true } }]);
 
 function onFilter(event: { filters: Record<string, unknown> }) {
   activeOnly.value = !!event.filters.activeOnly;

@@ -1,7 +1,7 @@
 import * as blades from "./pages";
 import * as locales from "./locales";
 import { defineAppModule, registerExternalWidget, useApiClient } from "@vc-shell/framework";
-import { defineComponent, h, markRaw } from "vue";
+import { markRaw } from "vue";
 import StoreSeoWidget from "./widgets/StoreSeoWidget.vue";
 import { BrokenLinksClient, RedirectRulesClient } from "../api_client/virtocommerce.seo";
 import "./styles.css";
@@ -37,7 +37,8 @@ for (const widget of widgets) {
   registerExternalWidget({
     id: widget.id,
     title: widget.title,
-    component: markRaw(defineComponent({ name: widget.id, setup: () => () => h(StoreSeoWidget, widget.props) })),
+    component: markRaw(StoreSeoWidget),
+    props: widget.props,
     targetBlades: ["StoreDetails"],
     // not on a store that isn't saved yet
     isVisible: (blade) => !!blade?.param,
