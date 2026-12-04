@@ -140,9 +140,8 @@ const bladeToolbar = ref<IBladeToolbar[]>([
     async clickHandler() {
       if (await showConfirmation(t("SEO.ALERTS.DELETE_SELECTED", { count: 1 }))) {
         await (await getApiClient()).delete([item.value.id!]);
-        form.setBaseline();
         await callParent("reload");
-        await closeSelf();
+        await closeSelf({ force: true });
       }
     },
   },

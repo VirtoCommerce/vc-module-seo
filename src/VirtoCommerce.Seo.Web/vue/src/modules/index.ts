@@ -1,7 +1,7 @@
 import * as blades from "./pages";
 import * as locales from "./locales";
 import { defineAppModule, registerExternalWidget, useApiClient } from "@vc-shell/framework";
-import { defineComponent, h, markRaw } from "vue";
+import { markRaw } from "vue";
 import StoreSeoWidget from "./widgets/StoreSeoWidget.vue";
 import { BrokenLinksClient, RedirectRulesClient } from "../api_client/virtocommerce.seo";
 import "./styles.css";
@@ -11,7 +11,7 @@ import "./styles.css";
 const widgets = [
   {
     id: "SeoStoreRedirectRules",
-    title: "Redirect rules",
+    title: "SEO.WIDGETS.REDIRECT_RULES",
     props: {
       icon: "lucide-milestone",
       title: "SEO.WIDGETS.REDIRECT_RULES",
@@ -22,7 +22,7 @@ const widgets = [
   },
   {
     id: "SeoStoreBrokenLinks",
-    title: "Broken links",
+    title: "SEO.WIDGETS.BROKEN_LINKS",
     props: {
       icon: "lucide-unlink",
       title: "SEO.WIDGETS.BROKEN_LINKS",
@@ -31,13 +31,14 @@ const widgets = [
         (await (await useApiClient(BrokenLinksClient).getApiClient()).search({ storeId, status: "Active", take: 0 })).totalCount,
     },
   },
-  { id: "SeoStoreExplain", title: "SEO explain", props: { icon: "lucide-search-check", title: "SEO.WIDGETS.SEO_EXPLAIN", blade: "SeoExplain" } },
+  { id: "SeoStoreExplain", title: "SEO.WIDGETS.SEO_EXPLAIN", props: { icon: "lucide-search-check", title: "SEO.WIDGETS.SEO_EXPLAIN", blade: "SeoExplain" } },
 ];
 for (const widget of widgets) {
   registerExternalWidget({
     id: widget.id,
     title: widget.title,
-    component: markRaw(defineComponent({ name: widget.id, setup: () => () => h(StoreSeoWidget, widget.props) })),
+    component: markRaw(StoreSeoWidget),
+    props: widget.props,
     targetBlades: ["StoreDetails"],
     // not on a store that isn't saved yet
     isVisible: (blade) => !!blade?.param,
